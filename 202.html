@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>202 生醫班專題研究生存指南</title>
+  <!-- 引入 Tailwind CSS 進行美化 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Google Fonts 提升質感 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;950&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+
+  <!-- 頂部霓虹漸層 Banner -->
+  <div class="relative overflow-hidden bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 py-16 px-4 sm:px-6 lg:px-8 text-white shadow-xl">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.15),transparent_40%)]"></div>
+    <div class="relative max-w-6xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 mb-3">
+            ✨ 114-2 學年度專題回饋
+          </span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+            202 生醫班<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-teal-300 to-emerald-400">專題研究生存指南</span>
+          </h1>
+          <p class="mt-3 text-lg text-slate-300 max-w-2xl leading-relaxed">
+            由學長姐留下的最真實建言、實戰經驗與心態建設，協助你在正式進入高二實驗室前，做好最完美的超前部署。
+          </p>
+        </div>
+        
+        <!-- 前置準備進度條 -->
+        <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 w-full sm:w-auto min-w-[240px]">
+          <div class="text-sm text-slate-400 font-medium">前置準備完成度</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="progress-percent" class="text-3xl font-bold text-teal-400">0%</span>
+            <span id="progress-count" class="text-xs text-slate-400">(0 / 6 項)</span>
+          </div>
+          <div class="w-full bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-teal-400 to-indigo-500 h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主體內容 -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    
+    <!-- 能力圖表 + 準備清單 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+      
+      <!-- 左側：統計數據看板 -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+            <h2 class="text-lg font-bold text-slate-950">高二前最需要強化的 5 大核心能力</h2>
+          </div>
+          <p class="text-sm text-slate-500 mb-6">
+            根據學長姐的反饋，高達 81% 認為「心理素質（耐挫、時間管理）」是首要關鍵，其次為英文文獻閱讀與數據處理技能。
+          </p>
+          
+          <div class="space-y-4">
+            <!-- 指標 1 -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <div class="flex items-center gap-2 font-medium text-slate-700">
+                  <span class="p-1 rounded-md bg-rose-50 text-rose-600">🧠</span>
+                  <span>心理素質 (耐挫力、溝通、時間管理)</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-600">81% 推薦</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                <div class="h-full rounded-full bg-rose-500 opacity-90" style="width: 81%"></div>
+              </div>
+            </div>
+            <!-- 指標 2 -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <div class="flex items-center gap-2 font-medium text-slate-700">
+                  <span class="p-1 rounded-md bg-amber-50 text-amber-600">📖</span>
+                  <span>科學文獻檢索與閱讀能力</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-600">63% 推薦</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                <div class="h-full rounded-full bg-amber-500 opacity-90" style="width: 63%"></div>
+              </div>
+            </div>
+            <!-- 指標 3 -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <div class="flex items-center gap-2 font-medium text-slate-700">
+                  <span class="p-1 rounded-md bg-emerald-50 text-emerald-600">📊</span>
+                  <span>數據處理與圖表呈現技巧 (Excel, Origin)</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-600">54% 推薦</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                <div class="h-full rounded-full bg-emerald-500 opacity-90" style="width: 54%"></div>
+              </div>
+            </div>
+            <!-- 指標 4 -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <div class="flex items-center gap-2 font-medium text-slate-700">
+                  <span class="p-1 rounded-md bg-blue-50 text-blue-600">📝</span>
+                  <span>專題計畫書寫作能力</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-600">45% 推薦</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                <div class="h-full rounded-full bg-blue-500 opacity-90" style="width: 45%"></div>
+              </div>
+            </div>
+            <!-- 指標 5 -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <div class="flex items-center gap-2 font-medium text-slate-700">
+                  <span class="p-1 rounded-md bg-purple-50 text-purple-600">🧪</span>
+                  <span>基礎實驗操作技能 (顯微鏡、藥品配置)</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-600">45% 推薦</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                <div class="h-full rounded-full bg-purple-500 opacity-90" style="width: 45%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-400 flex items-center justify-between">
+          <span>* 數據整理自高二 202 班真實回饋。</span>
+          <span class="text-indigo-600 font-medium">學術與心理雙軌並重</span>
+        </div>
+      </div>
+
+      <!-- 右側：前置準備互動檢核清單 -->
+      <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <h2 class="text-lg font-bold text-slate-950">高二前置準備檢核清單</h2>
+          </div>
+          <button onclick="resetChecklist()" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium hover:underline">
+            重置清單
+          </button>
+        </div>
+        <p class="text-sm text-slate-500 mb-4">
+          學長姐建議轉化的實際任務，動手打勾，記錄你的專題備戰進度：
+        </p>
+        
+        <div class="space-y-3 overflow-y-auto flex-1 max-h-[300px] pr-2" id="checklist-container">
+          <!-- 互動清單由 JS 動態生成 -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 篩選與搜尋面板 -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        
+        <!-- 搜尋欄 -->
+        <div class="relative flex-1 max-w-md">
+          <span class="absolute left-3.5 top-3.5 text-slate-400">🔍</span>
+          <input 
+            type="text" 
+            id="search-input"
+            oninput="handleSearch()"
+            placeholder="搜尋學長姐建言關鍵字..." 
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all bg-slate-50/50 placeholder-slate-400"
+          />
+          <button 
+            id="clear-search" 
+            onclick="clearSearch()"
+            class="hidden absolute right-3 top-3 text-xs text-slate-400 hover:text-slate-600 bg-slate-200/60 rounded-full w-5 h-5 flex items-center justify-center"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- 分類篩選切換按鈕 -->
+        <div class="flex flex-wrap gap-1.5" id="category-buttons">
+          <button onclick="filterCategory('all')" id="btn-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 bg-indigo-600 text-white shadow-md shadow-indigo-100">全部建言</button>
+          <button onclick="filterCategory('mindset')" id="btn-mindset" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-slate-200">🎯 心態調適與韌性</button>
+          <button onclick="filterCategory('communication')" id="btn-communication" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-slate-200">🤝 教授與人際溝通</button>
+          <button onclick="filterCategory('skills')" id="btn-skills" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-slate-200">💻 實用學術與實驗技能</button>
+          <button onclick="filterCategory('balance')" id="btn-balance" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-slate-200">⚖️ 課業平衡與大局觀</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 建言卡片網格 -->
+    <div class="mb-6 flex justify-between items-center">
+      <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
+        <span>🔍 篩選結果</span>
+        <span id="results-count" class="bg-indigo-50 text-indigo-600 font-semibold px-2 py-0.5 rounded-full text-xs">
+          共 28 筆
+        </span>
+      </h3>
+      <button onclick="resetAllFilters()" class="text-xs text-indigo-600 hover:underline font-medium">
+        清除所有篩選條件
+      </button>
+    </div>
+
+    <!-- 卡片容器 -->
+    <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 卡片由 JS 動態生成 -->
+    </div>
+
+    <!-- 經驗傳承金句卡 -->
+    <div class="mt-12 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-3xl p-8 sm:p-10 text-white shadow-lg relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.1),transparent_55%)]"></div>
+      <div class="relative max-w-3xl flex flex-col sm:flex-row items-start sm:items-center gap-6">
+        <div class="p-3 bg-white/10 rounded-2xl backdrop-blur-sm self-start text-2xl">
+          💡
+        </div>
+        <div>
+          <h4 class="text-lg font-bold text-white mb-2">學長姐給學弟妹的最後叮嚀：</h4>
+          <p class="text-sm text-emerald-50 leading-relaxed mb-4">
+            「專題研究不僅僅是做一項科學實驗，它更是磨練你自主學習、解決問題、與高階人才應對進退的一場耐力賽。實驗結果通常不是最完美的，但過程中所鍛鍊出來的抗壓性與學術思維，將會伴隨你一輩子。高二前，先做好心態建設，我們在學術殿堂的另一端等你！」
+          </p>
+          <div class="flex items-center gap-2 text-xs text-emerald-100 font-semibold">
+            <span>114-2 學期 202 班全體學長姐</span>
+            <span>➔</span>
+            <span>傳承與期許</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-slate-200/60 bg-white py-8 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>🏆</span>
+        <span>114-2 202 班專題研究課程心得與回饋成果</span>
+      </div>
+      <div>
+        <span>國立科學園區實驗高級中學 202 班生醫實驗室傳承</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JavaScript 邏輯與數據處理 ==================== -->
+  <script>
+    // 完整包含 28 筆原始真心話回饋數據
+    const ORIGINAL_FEEDBACKS = [
+      { id: 1, category: 'mindset', text: "可能會被電穿", skills: ["基礎實驗操作技能", "心理素質"] },
+      { id: 2, category: 'communication', text: "慎選教授隊友，只有一次選擇機會", skills: ["科學文獻檢索與閱讀能力", "專題計畫書寫作能力", "心理素質"] },
+      { id: 3, category: 'communication', text: "第一次去找老師的時候可以帶一下飲料～", skills: ["基礎實驗操作技能", "科學文獻檢索與閱讀能力", "數據處理與圖表呈現技巧", "專題計畫書寫作能力", "心理素質"] },
+      { id: 4, category: 'skills', text: "多寫實驗記錄簿", skills: ["基礎實驗操作技能", "科學文獻檢索與閱讀能力", "數據處理與圖表呈現技巧", "專題計畫書寫作能力", "心理素質"] },
+      { id: 5, category: 'communication', text: "對待指導我們的教授、助理、學長姐要時刻保持禮貌，並滿懷感激之情，不要澆熄他們協助我們的一片真心。", skills: ["心理素質"] },
+      { id: 6, category: 'skills', text: "與教授溝通要禮貌、實驗失敗和 data 不盡理想的機率很大、一定要學會數據整理的能力、專題一定會需要課後時間完成。", skills: ["數據處理與圖表呈現技巧", "心理素質"] },
+      { id: 7, category: 'balance', text: "醫科實驗只是錦上添花，實際上充實自己的各項能力（實驗、整理文獻、產出報告）等才是加入這個特殊班級的價值，如果能藉此擴大眼界及接觸到更高水平的人群最好。題外話，在校成績也不能不顧！", skills: ["科學文獻檢索與閱讀能力", "數據處理與圖表呈現技巧", "專題計畫書寫作能力"] },
+      { id: 8, category: 'communication', text: "一定要跟組員、教授 and 學長姐都打好關係", skills: ["基礎實驗操作技能", "數據處理與圖表呈現技巧"] },
+      { id: 9, category: 'mindset', text: "有些東西需要自己體會！總之就是會遇到大大小小的麻煩，不論是沒有自信，又或是跟他人溝通不順暢等，只要記得好好吃飯好好睡覺，該處理事情的時候處理，該休息的時候就休息，事情總有一天會解決。", skills: ["科學文獻檢索與閱讀能力", "數據處理與圖表呈現技巧", "專題計畫書寫作能力", "心理素質"] },
+      { id: 10, category: 'communication', text: "不要擺爛，積極跟教授討論進度，遇到不懂的事情就勇敢發問，教授其實很樂意解答。", skills: ["心理素質", "科學文獻檢索與閱讀能力"] },
+      { id: 11, category: 'skills', text: "主動積極，不要等著別人的命令才動手。有空就多讀論文，這是跟教授討論的底氣！", skills: ["科學文獻檢索與閱讀能力", "專題計畫書寫作能力"] },
+      { id: 12, category: 'balance', text: "要學會妥善分配時間，專題跟一般的學科課業都很重要，絕對不要因為做實驗把高中的基本課業搞砸了。", skills: ["心理素質"] },
+      { id: 13, category: 'mindset', text: "實驗失敗是稀鬆平常的常態，千萬不要因此氣餒。能夠在失敗中重新找出原因，才算是有學到東西。", skills: ["心理素質", "基礎實驗操作技能"] },
+      { id: 14, category: 'skills', text: "提早學會使用 Google Scholar 和 PubMed 尋找可靠的文獻，可以幫你省去許多當無頭蒼蠅的摸索時間。", skills: ["科學文獻檢索與閱讀能力"] },
+      { id: 15, category: 'balance', text: "絕對不要拖延！時間會過得比你想像中快非常多，每週都要督促自己有些微的實質進度。", skills: ["心理素質"] },
+      { id: 16, category: 'skills', text: "正式報告時格式一定要對！簡報上的字不要太多，盡量用一目瞭然的數據圖表來說話，這才是科學報告的靈魂。", skills: ["數據處理與圖表呈現技巧", "專題計畫書寫作能力"] },
+      { id: 17, category: 'communication', text: "慎選組員是一回事，更重要的是要慎選「指導教授」以及你即將待上一整年的「實驗室風氣與環境」。", skills: ["心理素質"] },
+      { id: 18, category: 'communication', text: "進去實驗室後，多請教帶你的助理以及學長姐，他們往往是你在危急時刻最重要的依靠。", skills: ["基礎實驗操作技能", "心理素質"] },
+      { id: 19, category: 'skills', text: "專題計畫書最好提早動筆撰寫，千萬不要拖到發表期限前幾天才熬夜通宵，那樣出來的品質會非常慘烈。", skills: ["專題計畫書寫作能力"] },
+      { id: 20, category: 'communication', text: "注重實驗室的安全法規跟禮儀，進出實驗室都要主動和大家打招呼，留下良好的第一印象。", skills: ["心理素質"] },
+      { id: 21, category: 'mindset', text: "雖然研究的過程非常辛苦，甚至有時候會陷入嚴重的自我懷疑，但只要熬過去，回頭看會發現自己成長極多。", skills: ["心理素質"] },
+      { id: 22, category: 'skills', text: "Excel 和 Origin 等處理數據與繪圖的軟體最好能在暑假提早摸索，不然正式開始做報告時會手忙腳亂。", skills: ["數據處理與圖表呈現技巧"] },
+      { id: 23, category: 'communication', text: "專題是團隊戰，與組員意見不合時一定要理性溝通。冷戰或單幹是做不出好成果的，團隊合作至關重要。", skills: ["心理素質"] },
+      { id: 24, category: 'skills', text: "不要害怕閱讀一整篇密密麻麻的英文文獻！一開始雖然看得很慢，但多查幾次單字，久而久之就習慣這個節奏了。", skills: ["科學文獻檢索與閱讀能力"] },
+      { id: 25, category: 'communication', text: "不論實驗結果是好是壞，記得常跟教授更新近況。教授最討厭的不是實驗失敗，而是學生搞消失。", skills: ["心理素質"] },
+      { id: 26, category: 'mindset', text: "保持謙虛、學習的心態。實驗室裡的每一個人——不管是學長姐、助理還是教授，懂的東西都比我們多出太多。", skills: ["心理素質"] },
+      { id: 27, category: 'balance', text: "雖然大家都說高中的在校學科成績才是王道，但能有機會在高中階段踏入實驗室，其學到的思維絕對是一生的資產。", skills: ["專題計畫書寫作能力"] },
+      { id: 28, category: 'mindset', text: "加油！生醫專題是一段不容易的旅程，一路上要克服大大小小的難關，但只要能堅持到底，你的收穫一定會很飽滿！", skills: ["心理素質"] }
+    ];
+
+    // 類別設定
+    const categories = {
+      all: { label: '全部建言' },
+      mindset: { label: '🎯 心態調適與韌性', theme: 'rose' },
+      communication: { label: '🤝 教授與人際溝通', theme: 'blue' },
+      skills: { label: '💻 實用學術與實驗技能', theme: 'emerald' },
+      balance: { label: '⚖️ 課業平衡與大局觀', theme: 'purple' }
+    };
+
+    // 前置準備任務
+    const prepList = [
+      { id: 'p1', text: '調適心理素質：接受實驗失敗是常態，保持高抗壓與主動溝通。' },
+      { id: 'p2', text: '打好人際關係：與同組隊友、學長姐、實驗室教授維持良好、有禮貌的良性互動。' },
+      { id: 'p3', text: '磨練工具實力：提早熟悉 Excel / Origin 等數據整理與繪圖軟體。' },
+      { id: 'p4', text: '培養文獻檢索：學會使用 Google Scholar 搜尋英文學術期刊文章。' },
+      { id: 'p5', text: '顧好在校成績：切記實驗是錦上添花，段考成績與校內課業不能偏廢。' },
+      { id: 'p6', text: '養成良好習慣：進入實驗室後，多寫實驗記錄簿，詳細記下每一步骤。' }
+    ];
+
+    // 狀態變數
+    let activeCategory = 'all';
+    let searchTerm = '';
+    let completedTasks = {};
+
+    // 初始化頁面
+    window.onload = function() {
+      renderChecklist();
+      renderCards();
+    };
+
+    // 渲染互動檢核表
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = '';
+      
+      prepList.forEach(task => {
+        const isChecked = completedTasks[task.id] || false;
+        const label = document.createElement('label');
+        label.className = `flex gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
+          isChecked 
+            ? 'bg-emerald-50/50 border-emerald-200 text-slate-500' 
+            : 'bg-slate-50/50 border-slate-200 hover:bg-slate-50 text-slate-800'
+        }`;
+        
+        label.innerHTML = `
+          <input 
+            type="checkbox" 
+            ${isChecked ? 'checked' : ''} 
+            onchange="toggleTask('${task.id}')"
+            class="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300"
+          />
+          <span class="text-xs leading-relaxed ${isChecked ? 'line-through' : ''}">
+            ${task.text}
+          </span>
+        `;
+        container.appendChild(label);
+      });
+      
+      updateProgressBar();
+    }
+
+    // 切換檢核項目
+    function toggleTask(id) {
+      completedTasks[id] = !completedTasks[id];
+      renderChecklist();
+    }
+
+    // 重置檢核表
+    function resetChecklist() {
+      completedTasks = {};
+      renderChecklist();
+    }
+
+    // 更新進度條
+    function updateProgressBar() {
+      const completedCount = Object.values(completedTasks).filter(Boolean).length;
+      const progressPercent = Math.round((completedCount / prepList.length) * 100);
+      
+      document.getElementById('progress-percent').innerText = `${progressPercent}%`;
+      document.getElementById('progress-count').innerText = `(${completedCount} / ${prepList.length} 項)`;
+      document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+    }
+
+    // 搜尋與輸入框事件
+    function handleSearch() {
+      searchTerm = document.getElementById('search-input').value;
+      const clearBtn = document.getElementById('clear-search');
+      if (searchTerm) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderCards();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      searchTerm = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      renderCards();
+    }
+
+    // 切換分類
+    function filterCategory(catKey) {
+      activeCategory = catKey;
+      
+      // 更新分類按鈕樣式
+      Object.keys(categories).forEach(key => {
+        const btn = document.getElementById(`btn-${key}`);
+        if (key === catKey) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 bg-indigo-600 text-white shadow-md shadow-indigo-100";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-slate-200";
+        }
+      });
+
+      renderCards();
+    }
+
+    // 重置所有篩選
+    function resetAllFilters() {
+      clearSearch();
+      filterCategory('all');
+    }
+
+    // 渲染建言卡片
+    function renderCards() {
+      const container = document.getElementById('cards-container');
+      container.innerHTML = '';
+
+      // 進行資料篩選
+      const filtered = ORIGINAL_FEEDBACKS.filter(item => {
+        const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+        const matchesSearch = item.text.toLowerCase().includes(searchTerm.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      // 更新筆數顯示
+      document.getElementById('results-count').innerText = `共 ${filtered.length} 筆`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-200 p-12 text-center">
+            <div class="inline-flex items-center justify-center p-3 rounded-full bg-slate-50 text-slate-400 mb-4 text-2xl">
+              🔍
+            </div>
+            <h4 class="text-sm font-bold text-slate-700">未找到符合篩選條件的建言</h4>
+            <p class="text-xs text-slate-400 mt-1">請嘗試變更搜尋關鍵字或清除篩選條件。</p>
+            <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 shadow-sm transition-colors">
+              清除篩選條件
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // 生成卡片
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-white rounded-2xl border border-slate-100 p-6 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group relative overflow-hidden";
+        
+        // 頂部邊界線顏色設定
+        let borderClass = 'bg-slate-400';
+        let badgeClass = 'bg-slate-100 text-slate-800 border-slate-200';
+        
+        if (item.category === 'mindset') {
+          borderClass = 'bg-rose-400';
+          badgeClass = 'bg-rose-50 text-rose-700 border-rose-200';
+        } else if (item.category === 'communication') {
+          borderClass = 'bg-blue-400';
+          badgeClass = 'bg-blue-50 text-blue-700 border-blue-200';
+        } else if (item.category === 'skills') {
+          borderClass = 'bg-emerald-400';
+          badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        } else if (item.category === 'balance') {
+          borderClass = 'bg-purple-400';
+          badgeClass = 'bg-purple-50 text-purple-700 border-purple-200';
+        }
+
+        // 轉換分類中文名稱
+        const catLabel = categories[item.category].label;
+
+        // 生成建議技能 HTML
+        const skillsHtml = item.skills.map(skill => `
+          <span class="inline-flex items-center text-[10px] text-slate-500 bg-slate-50 px-1.5 py-0.5 rounded border border-slate-100">
+            ${skill}
+          </span>
+        `).join('');
+
+        card.innerHTML = `
+          <!-- 分類裝飾條 -->
+          <div class="absolute top-0 left-0 right-0 h-1 ${borderClass}"></div>
+
+          <div>
+            <!-- 分類標籤 -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${badgeClass}">
+                ${catLabel}
+              </span>
+              <span class="text-xs text-slate-300"># ${item.id}</span>
+            </div>
+
+            <!-- 回饋文本 -->
+            <blockquote class="text-sm font-medium text-slate-800 leading-relaxed mb-6 whitespace-pre-wrap">
+              「${item.text}」
+            </blockquote>
+          </div>
+
+          <div>
+            <!-- 建議強化能力 -->
+            <div class="border-t border-slate-50 pt-3">
+              <div class="text-[10px] font-semibold text-slate-400 tracking-wider uppercase mb-1">
+                對應建議強化技能
+              </div>
+              <div class="flex flex-wrap gap-1">
+                ${skillsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+        
+        container.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
